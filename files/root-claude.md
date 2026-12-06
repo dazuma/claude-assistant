@@ -32,7 +32,7 @@ durable subproject located under the `subprojects/` directory should be written
 to the `CLAUDE.md` within that subproject. Information specific to a single
 conversation or task not associated with a subproject directory should generally
 not be recorded at all unless it would plausibly affect future tasks. Ask the
-user if you encounter a situation where it is unclear what to do.
+user if it is unclear what to do.
 
 Note that all memories are tracked by git, either in the `memory/` directory or
 in subproject  `CLAUDE.md` files. If you write a memory mid-session, please

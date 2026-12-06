@@ -50,8 +50,8 @@ files will be less than half a page.
 If this skill has been invoked previously in this session, it will have written
 a history file previously. Search the history directory for the current session
 UUID in the front matter to be sure. If a previous history file exists, delete
-it and replace it with a new file, which should summarize the entire session,
-not just what happened since the previous invocation.
+it and replace it with a new file. The new file should summarize the entire
+session, not just what happened since the previous invocation.
 
 ### 3. Record memories
 
