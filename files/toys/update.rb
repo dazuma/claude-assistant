@@ -9,7 +9,7 @@ include :exec
 include :git_cache
 
 def run
-  set(:source, git_cache.get("https://github.com/dazuma/claude-assistant.git")) unless source
+  set(:source, git_cache.get("https://github.com/dazuma/claude-assistant.git", update: true)) unless source
   cmd = ["create", "--update"]
   cmd << "--yes" if yes
   cmd += verbosity_flags
