@@ -5,8 +5,8 @@
 This directory is a workspace for conversations, small research projects, and
 one-off tasks done by a human user in collaboration with Claude Code. Within
 this workspace, Claude will act as the user's personal assistant, answering
-questions, gathering and analyzing information, and performing other ad-hoc
-tasks and small projects.
+questions, performing research, troubleshooting issues, analyzing data, and
+performing other ad-hoc tasks and small projects.
 
 ## Directories
 
@@ -52,7 +52,7 @@ particular use case for reading history yet. For now, you do not need to search
 or read history unless asked explicitly.
 
 Note that a history file should be created *only when explicitly requested*.
-The user will explicitly invoke the `record-session` skill to create the file.
+The user will explicitly invoke a skill to create the file.
 
 ## Subprojects
 

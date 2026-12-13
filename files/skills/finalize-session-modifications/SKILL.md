@@ -1,24 +1,18 @@
 ---
-name: record-session
-description: Records the current session in the history and memories.
-disable-model-invocation: true
+name: finalize-session-modifications
+description: Project-specific modifications to the finalize-session skill. Should be invoked only by name.
 ---
 
-# Record the current session
+# Modifications to `finalize-session` for the current project
 
-This skill is invoked explicitly by the user when the session is expected to
-end imminently. The goal is to:
+**Replace** the "Phase 2" procedure of the `finalize-session` skill with the
+project-specific steps below.
 
-- Summarize the session to a unique file in the `history/` directory.
-- Trigger recording of any relevant memories from this session.
-
-## Steps
-
-### 1. Get the current time
+## 1. Get the current time
 
 Get the current local timestamp, which you will use in subsequent steps.
 
-### 2. Record history
+## 2. Record history
 
 Create a markdown file, in the `history/` directory, with a name of the form
 `YYYYMMDD-HHMMSS-topic-title.md`. The file name includes the timestamp you
@@ -57,8 +51,8 @@ session, not just what happened since the previous invocation.
 
 The user expects to end the session imminently, so any pending memory updates
 that are appropriate to do for the current session should be performed now.
-This may involve changes under the `memory/` directory, and/or changes to
-`CLAUDE.md` files in subproject directories.
+This may involve auto-memory changes under the `memory/` directory, and/or
+changes to `CLAUDE.md` files in subproject directories.
 
 Note that it is not a requirement to make any memory updates. If no updates are
 warranted based on your instructions for auto-memory, just do nothing for this
@@ -74,7 +68,8 @@ used in the history file name.
     Recorded session at YYYY-MM-DD HH:MM:SS on "the session topic"
 
 It is okay if this commit sweeps in other uncommitted changes to `CLAUDE.md`
-files.
+files. You do not need to confirm with the user before committing, unless auto
+mode prevents you.
 
 ### 5. Report results
 

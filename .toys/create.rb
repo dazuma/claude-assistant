@@ -26,21 +26,26 @@ end
 def update_files
   update_one("root-claude.md", "CLAUDE.md")
   update_one("toys/update.rb", ".toys/update.rb")
-  update_one("skills/record-session/SKILL.md", ".claude/skills/record-session/SKILL.md")
+  update_one("skills/record-session", ".claude/skills/record-session")
+  update_one("skills/finalize-session-modifications/SKILL.md", ".claude/skills/finalize-session-modifications/SKILL.md")
 end
 
 def update_one(from, to)
   from_path = ::File.join(context_directory, "files", from)
   to_path = ::File.join(dest_directory, to)
-  from_content = ::File.read(from_path)
-  to_content = ::File.file?(to_path) ? ::File.read(to_path) : ""
+  from_content = ::File.file?(from_path) ? ::File.read(from_path) : nil
+  to_content = ::File.file?(to_path) ? ::File.read(to_path) : nil
   if from_content == to_content
     puts "No change to #{to_path}."
     return
   end
   puts "Updating #{to_path}..."
   mkdir_p(::File.dirname(to_path))
-  ::File.write(to_path, from_content)
+  if from_content
+    ::File.write(to_path, from_content)
+  else
+    rm_rf(to_path)
+  end
   exec(["git", "add", to], e: true, chdir: dest_directory)
   @updated = true
 end
