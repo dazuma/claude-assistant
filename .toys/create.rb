@@ -39,11 +39,12 @@ def update_one(from, to)
     puts "No change to #{to_path}."
     return
   end
-  puts "Updating #{to_path}..."
   mkdir_p(::File.dirname(to_path))
   if from_content.is_a?(::String)
+    puts "Writing #{to_path}..."
     ::File.write(to_path, from_content)
   else
+    puts "Removing #{to_path}..."
     rm_rf(to_path)
   end
   exec(["git", "add", to], e: true, chdir: dest_directory)
