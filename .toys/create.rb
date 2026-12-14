@@ -33,21 +33,29 @@ end
 def update_one(from, to)
   from_path = ::File.join(context_directory, "files", from)
   to_path = ::File.join(dest_directory, to)
-  from_content = ::File.file?(from_path) ? ::File.read(from_path) : nil
-  to_content = ::File.file?(to_path) ? ::File.read(to_path) : nil
+  from_content = read_path(from_path)
+  to_content = read_path(to_path)
   if from_content == to_content
     puts "No change to #{to_path}."
     return
   end
   puts "Updating #{to_path}..."
   mkdir_p(::File.dirname(to_path))
-  if from_content
+  if from_content.is_a?(::String)
     ::File.write(to_path, from_content)
   else
     rm_rf(to_path)
   end
   exec(["git", "add", to], e: true, chdir: dest_directory)
   @updated = true
+end
+
+def read_path(path)
+  if ::File.directory?(path)
+    :directory
+  elsif ::File.file?(path)
+    ::File.read.(path)
+  end
 end
 
 def finish_update
