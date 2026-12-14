@@ -54,7 +54,7 @@ def read_path(path)
   if ::File.directory?(path)
     :directory
   elsif ::File.file?(path)
-    ::File.read.(path)
+    ::File.read(path)
   end
 end
 
