@@ -26,7 +26,7 @@ end
 def update_files
   update_one("root-claude.md", "CLAUDE.md")
   update_one("toys/update.rb", ".toys/update.rb")
-  update_one("skills/record-session", ".claude/skills/record-session")
+  update_one("skills/record-session/SKILL.md", ".claude/skills/record-session/SKILL.md")
   update_one("skills/finalize-session-modifications/SKILL.md", ".claude/skills/finalize-session-modifications/SKILL.md")
 end
 
